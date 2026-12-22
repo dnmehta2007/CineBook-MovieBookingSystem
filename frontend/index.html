@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineBook | Movie Ticket Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="#" class="logo">Cine<span>Book</span></a>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#movies">Movies</a>
+            <a href="#booking">Book Tickets</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="eyebrow">YOUR NEXT MOVIE NIGHT</p>
+                <h1>Big Screen.<br>Big Experiences.</h1>
+                <p class="hero-description">
+                    Discover your next favourite movie and make
+                    your cinema experience unforgettable.
+                </p>
+                <a href="#movies" class="primary-button">
+                    Explore Movies
+                </a>
+            </div>
+        </section>
+
+        <section class="movies-section" id="movies">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">NOW SHOWING</p>
+                    <h2>Explore Movies</h2>
+                </div>
+                <span class="section-note">Your next favourite awaits.</span>
+            </div>
+
+            <!-- Movie cards will be loaded from MySQL -->
+            <div class="movie-grid" id="movieGrid">
+                <p>Loading movies...</p>
+            </div>
+        </section>
+
+        <!-- Seat Selection Section -->
+        <section class="seats-section" id="seatSelection">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PICK YOUR FAVOURITES</p>
+                    <h2>Select Your Seats</h2>
+                </div>
+                <span class="section-note">
+                    Choose your preferred seats.
+                </span>
+            </div>
+
+            <div class="screen-container">
+                <div class="screen">SCREEN</div>
+            </div>
+
+            <div class="seat-legend">
+                <span><i class="legend-seat available"></i> Available</span>
+                <span><i class="legend-seat selected"></i> Selected</span>
+                <span><i class="legend-seat booked"></i> Booked</span>
+            </div>
+
+            <div id="seatGrid" class="seat-grid">
+                <p>Select a movie to load its seats.</p>
+            </div>
+
+            <p id="seatMessage" role="status"></p>
+
+            <div class="seat-summary">
+                <p>Selected seats: <strong id="selectedSeats">None</strong></p>
+                <p>Number selected: <strong id="selectedCount">0</strong></p>
+            </div>
+        </section>
+
+        <section class="booking-section" id="booking">
+            <div class="booking-intro">
+                <p class="eyebrow">RESERVE YOUR SEATS</p>
+                <h2>Your Movie Night<br>Starts Here.</h2>
+                <p>Choose a movie and enter your booking details.</p>
+            </div>
+
+            <form id="bookingForm" class="booking-form">
+
+                <label for="movie">Select Movie</label>
+                <select id="movie" required>
+                    <option value="">Choose a movie</option>
+                </select>
+
+                <label for="customerName">Your Name</label>
+                <input id="customerName" type="text"
+                    placeholder="Enter your full name" required>
+
+                <label for="phone">Phone Number</label>
+                <input id="phone" type="tel"
+                    placeholder="Enter your phone number" required>
+
+                <label for="tickets">Number of Tickets</label>
+                <input id="tickets" type="number"
+                    min="1" max="10" value="1" required>
+
+                <label for="payment">Payment Method</label>
+                <select id="payment" required>
+                    <option value="">Choose payment method</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Credit/Debit Card">
+                        Credit/Debit Card
+                    </option>
+                    <option value="Cash">Cash</option>
+                </select>
+
+                <button type="submit" class="primary-button">
+                    Continue Booking
+                </button>
+
+                <p id="bookingMessage" role="status"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <a href="#home" class="logo">Cine<span>Book</span></a>
+        <p>Your cinema experience, reimagined.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
